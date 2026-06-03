@@ -7,19 +7,37 @@ import type {
   UpdateAccessRequestDto,
 } from "./dtos/index";
 
-async function request<T>(
-  path: string,
-  options: RequestInit = {},
-): Promise<T> {
+// ─── Поточний демо-користувач ─────────────────────────────────────────────
+// ЛР5 — Сценарій В: фронтенд передає X-Demo-UserId у кожен захищений запит
+let currentDemoUserId: number | null = null;
+
+export function setDemoUserId(id: number | null): void {
+  currentDemoUserId = id;
+}
+
+export function getDemoUserId(): number | null {
+  return currentDemoUserId;
+}
+
+// ─── Базовий request ──────────────────────────────────────────────────────
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_BASE_URL}${path}`;
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-  let response: Response;
+  // ЛР5: додаємо X-Demo-UserId якщо встановлено
+  const headers: Record<string, string> = {
+    ...(options.headers as Record<string, string> ?? {}),
+  };
+  if (currentDemoUserId !== null) {
+    headers["X-Demo-UserId"] = String(currentDemoUserId);
+  }
 
+  let response: Response;
   try {
-    response = await fetch(url, { ...options, signal: controller.signal });
+    response = await fetch(url, { ...options, headers, signal: controller.signal });
   } catch (e: unknown) {
     clearTimeout(timeoutId);
     const isAbort = e instanceof DOMException && e.name === "AbortError";
@@ -67,7 +85,8 @@ async function request<T>(
   throw err;
 }
 
-// --- Users ---
+// ─── Users ────────────────────────────────────────────────────────────────
+
 export interface User {
   id: number;
   name: string;
@@ -99,7 +118,8 @@ export async function deleteUser(id: number): Promise<void> {
   return request<void>(`/users/${id}`, { method: "DELETE" });
 }
 
-// --- AccessRequests ---
+// ─── AccessRequests ───────────────────────────────────────────────────────
+
 export async function getAccessRequests(params?: {
   status?: string;
   sortBy?: string;
@@ -127,7 +147,10 @@ export async function createAccessRequest(dto: CreateAccessRequestDto): Promise<
   });
 }
 
-export async function updateAccessRequest(id: number, dto: UpdateAccessRequestDto): Promise<AccessRequest> {
+export async function updateAccessRequest(
+  id: number,
+  dto: UpdateAccessRequestDto,
+): Promise<AccessRequest> {
   return request<AccessRequest>(`/access-requests/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
@@ -139,7 +162,8 @@ export async function deleteAccessRequest(id: number): Promise<void> {
   return request<void>(`/access-requests/${id}`, { method: "DELETE" });
 }
 
-// --- Approvals ---
+// ─── Approvals ────────────────────────────────────────────────────────────
+
 export interface Approval {
   id: number;
   accessRequestId: number;

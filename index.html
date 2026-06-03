@@ -8,6 +8,19 @@
   <body>
     <h1>Менеджер заявок на доступ до лабораторії</h1>
 
+    <!--
+      ЛР5 — Сценарій В: демо-панель ідентифікації
+      Дозволяє перемикати "поточного користувача" без повноцінного login/JWT.
+      У реальному проекті тут був би login-форм.
+    -->
+    <div id="demo-auth-panel" class="demo-auth-panel">
+      <span class="demo-auth-label">🔑 Демо-користувач (X-Demo-UserId):</span>
+      <select id="demoUserSelect">
+        <option value="">— не обрано (запити без авторизації) —</option>
+      </select>
+      <span id="demoAuthStatus" class="demo-auth-status"></span>
+    </div>
+
     <div id="notice" class="notice"></div>
 
     <div class="tabs">
@@ -21,15 +34,11 @@
       <div class="container">
         <form id="userForm">
           <h2 id="userFormTitle">Новий користувач</h2>
-
           <label>Ім'я</label>
           <input type="text" id="uName" />
-
           <label>Email</label>
           <input type="email" id="uEmail" />
-
           <div id="userErrorBox" class="error-text"></div>
-
           <button type="submit" id="userSubmitBtn">Зберегти</button>
           <button type="button" id="userCancelBtn" style="display:none">Скасувати</button>
         </form>
@@ -40,11 +49,7 @@
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Ім'я</th>
-                <th>Email</th>
-                <th>Створено</th>
-                <th>Дії</th>
+                <th>#</th><th>Ім'я</th><th>Email</th><th>Створено</th><th>Дії</th>
               </tr>
             </thead>
             <tbody id="userTableBody"></tbody>
@@ -58,15 +63,10 @@
       <div class="container">
         <form id="requestForm">
           <h2 id="requestFormTitle">Нова заявка</h2>
-
           <label>Користувач</label>
-          <select id="userId">
-            <option value="">Оберіть користувача</option>
-          </select>
-
+          <select id="userId"><option value="">Оберіть користувача</option></select>
           <label>Дата доступу</label>
           <input type="datetime-local" id="date" />
-
           <label>Тип доступу</label>
           <select id="accessType">
             <option value="">Оберіть</option>
@@ -74,19 +74,15 @@
             <option value="Write">Write</option>
             <option value="Admin">Admin</option>
           </select>
-
           <label>Коментар</label>
           <textarea id="comments" rows="3"></textarea>
-
           <label>Статус</label>
           <select id="status">
             <option value="Pending">Pending</option>
             <option value="Approved">Approved</option>
             <option value="Rejected">Rejected</option>
           </select>
-
           <div id="requestErrorBox" class="error-text"></div>
-
           <button type="submit" id="requestSubmitBtn">Зберегти заявку</button>
           <button type="button" id="requestCancelBtn" style="display:none">Скасувати</button>
         </form>
@@ -106,21 +102,15 @@
             </select>
           </div>
           <div id="requestListStatus" class="list-status"></div>
-        <table>
-  <thead>
-    <tr>
-      <th>#</th>
-      <th>ID</th>
-      <th>Користувач</th>
-      <th>Дата</th>
-      <th>Тип доступу</th>
-      <th>Коментар</th>
-      <th>Статус</th>
-      <th>Дії</th>
-    </tr>
-  </thead>
-  <tbody id="requestTableBody"></tbody>
-</table>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>ID</th><th>Користувач</th><th>Дата</th>
+                <th>Тип доступу</th><th>Коментар</th><th>Статус</th><th>Дії</th>
+              </tr>
+            </thead>
+            <tbody id="requestTableBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -130,29 +120,19 @@
       <div class="container">
         <form id="approvalForm">
           <h2 id="approvalFormTitle">Нове рішення</h2>
-
           <label>Заявка</label>
-          <select id="accessRequestId">
-            <option value="">Оберіть заявку</option>
-          </select>
-
+          <select id="accessRequestId"><option value="">Оберіть заявку</option></select>
           <label>Схвалювач (User ID)</label>
-          <select id="approverId">
-            <option value="">Оберіть користувача</option>
-          </select>
-
+          <select id="approverId"><option value="">Оберіть користувача</option></select>
           <label>Рішення</label>
           <select id="decision">
             <option value="">Оберіть</option>
             <option value="Approved">Approved</option>
             <option value="Rejected">Rejected</option>
           </select>
-
           <label>Примітки</label>
           <textarea id="notes" rows="3"></textarea>
-
           <div id="approvalErrorBox" class="error-text"></div>
-
           <button type="submit" id="approvalSubmitBtn">Зберегти рішення</button>
           <button type="button" id="approvalCancelBtn" style="display:none">Скасувати</button>
         </form>
@@ -170,13 +150,8 @@
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Заявка ID</th>
-                <th>Схвалювач</th>
-                <th>Рішення</th>
-                <th>Примітки</th>
-                <th>Дата</th>
-                <th>Дії</th>
+                <th>#</th><th>Заявка ID</th><th>Схвалювач</th>
+                <th>Рішення</th><th>Примітки</th><th>Дата</th><th>Дії</th>
               </tr>
             </thead>
             <tbody id="approvalTableBody"></tbody>

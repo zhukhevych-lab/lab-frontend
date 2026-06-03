@@ -239,3 +239,50 @@ td .action-btn {
   display: inline-block;
   margin-top: 0;
 }
+
+/* ЛР5 — демо-панель авторизації (додати до існуючого style.css) */
+
+.demo-auth-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #f0f4ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.demo-auth-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #3730a3;
+  white-space: nowrap;
+}
+
+.demo-auth-panel select {
+  flex: 1;
+  min-width: 200px;
+  padding: 6px 10px;
+  border: 1px solid #a5b4fc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.demo-auth-status {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.demo-auth-status.status-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.demo-auth-status.status-none {
+  background: #fef2f2;
+  color: #991b1b;
+}
